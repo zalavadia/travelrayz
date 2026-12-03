@@ -187,6 +187,15 @@ const TripsUI = {
     TR.clearChildren(this.grid);
 
     if (!this.filtered.length) {
+      const noTreksYet =
+        this.activeFilter === 'trek' &&
+        !this.searchQuery &&
+        this.trips.length &&
+        !this.trips.some((t) => (t.category || '').toLowerCase().includes('trek'));
+      if (noTreksYet) {
+        this.grid.appendChild(this.buildNoTreks());
+        return;
+      }
       const empty = TR.el('div', 'trips-empty');
       TR.setText(
         empty,
@@ -204,6 +213,22 @@ const TripsUI = {
     this.bindCards();
     this.initTilt();
     if (typeof Motion !== 'undefined') Motion.refreshReveal(this.grid);
+  },
+
+  buildNoTreks() {
+    const box = TR.el('div', 'trips-empty');
+    box.appendChild(TR.el('h3', '', 'New treks are being planned'));
+    box.appendChild(
+      TR.el('p', '', 'No trek is open for booking right now. Ask us about upcoming dates, or browse our other trips.')
+    );
+    const actions = TR.el('div', 'trips-empty-actions');
+    const ask = TR.el('a', 'btn btn-primary', 'Ask about treks');
+    ask.href = '/lets-connect';
+    const all = TR.el('a', 'btn btn-outline', 'See all trips');
+    all.href = '/explore-trips';
+    actions.append(ask, all);
+    box.appendChild(actions);
+    return box;
   },
 
   appendBadge(parent, label, className) {
