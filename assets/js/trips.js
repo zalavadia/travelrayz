@@ -33,7 +33,9 @@ const TripsUI = {
 
     this.showSkeleton(this.limit || 6);
     try {
-      this.trips = await SheetsAPI.fetchTrips({ strict: this.isFullListing });
+      const all = await SheetsAPI.fetchTrips({ strict: this.isFullListing });
+      /* Dated trips leave the public site once their last day has passed; admin still lists them. */
+      this.trips = all.filter((t) => !TR.hasTripEnded(t));
       this.loadError = null;
       this.hideListError();
     } catch (err) {
@@ -131,9 +133,6 @@ const TripsUI = {
       const upcoming = TR.isUpcomingTrip(t);
       if (this.upcomingFilter === 'upcoming' && !upcoming) return false;
       if (this.upcomingFilter === 'past' && upcoming) return false;
-
-      // Short home page lists never advertise a trip that is already over.
-      if (this.limit && TR.hasTripEnded(t)) return false;
 
       if (this.featuredOnly || this.activeFilter === 'featured') {
         if (!TR.isFeaturedTrip(t)) return false;
@@ -431,16 +430,25 @@ const TripsUI = {
         return;
       }
 
+      if (TR.hasTripEnded(trip)) {
+        this.renderDetailError(
+          'This trip has ended',
+          'Its dates have passed. Browse our current trips or ask us about the next departure.',
+          true
+        );
+        return;
+      }
+
       let related = [];
       try {
         const all = await SheetsAPI.fetchTrips({ strict: false });
         related = all
-          .filter((t) => String(t.id) !== String(trip.id))
+          .filter((t) => String(t.id) !== String(trip.id) && !TR.hasTripEnded(t))
           .filter((t) => !trip.category || t.category === trip.category)
           .slice(0, 3);
         if (related.length < 3) {
           const extra = all
-            .filter((t) => String(t.id) !== String(trip.id) && !related.some((r) => r.id === t.id))
+            .filter((t) => String(t.id) !== String(trip.id) && !TR.hasTripEnded(t) && !related.some((r) => r.id === t.id))
             .slice(0, 3 - related.length);
           related = related.concat(extra);
         }
