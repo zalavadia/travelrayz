@@ -85,9 +85,15 @@ const AppChrome = {
 
   bindScroll() {
     const nav = TR.qs('.navbar');
+    const toTop = TR.qs('.to-top');
     const onScroll = () => {
       nav?.classList.toggle('scrolled', TR.scrollY() > 40);
+      toTop?.classList.toggle('is-visible', TR.scrollY() > 400);
     };
+    toTop?.addEventListener('click', () => {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      TR.scrollRoot().scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
     TR.onScroll(TR.throttle(onScroll, 16));
     onScroll();
   },

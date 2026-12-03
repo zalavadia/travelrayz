@@ -162,6 +162,7 @@ const SiteChrome = {
   whatsappHTML() {
     return `
   <div class="float-btns">
+    <button type="button" class="to-top" aria-label="Back to top" title="Back to top"></button>
     <a class="float-btn float-whatsapp" data-whatsapp-link href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
       <span class="fw-circle" aria-hidden="true"></span>
       <span class="float-label">Talk to us?</span>
