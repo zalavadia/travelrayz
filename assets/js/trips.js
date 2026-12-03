@@ -132,8 +132,11 @@ const TripsUI = {
       if (this.upcomingFilter === 'upcoming' && !upcoming) return false;
       if (this.upcomingFilter === 'past' && upcoming) return false;
 
+      // Short home page lists never advertise a trip that is already over.
+      if (this.limit && TR.hasTripEnded(t)) return false;
+
       if (this.featuredOnly || this.activeFilter === 'featured') {
-        if (!TR.parseBool(t.featured)) return false;
+        if (!TR.isFeaturedTrip(t)) return false;
       } else if (!this.matchLegacyFilter(t)) {
         return false;
       }
@@ -148,7 +151,7 @@ const TripsUI = {
   matchLegacyFilter(t) {
     if (this.activeFilter === 'all' || !this.activeFilter) return true;
     const cat = (t.category || '').toLowerCase();
-    if (this.activeFilter === 'featured') return TR.parseBool(t.featured);
+    if (this.activeFilter === 'featured') return TR.isFeaturedTrip(t);
     if (this.activeFilter === 'trending') return TR.parseBool(t.trending);
     return cat.includes(this.activeFilter.toLowerCase());
   },
@@ -290,7 +293,7 @@ const TripsUI = {
     }));
 
     const badges = TR.el('div', 'trip-badges');
-    if (TR.parseBool(trip.featured)) this.appendBadge(badges, 'Featured', 'badge-featured');
+    if (TR.isFeaturedTrip(trip)) this.appendBadge(badges, 'Featured', 'badge-featured');
     if (TR.isSoldOut(trip)) this.appendBadge(badges, 'Sold Out', 'badge-soldout');
     if (badges.childElementCount) posterWrap.appendChild(badges);
 
@@ -564,7 +567,7 @@ const TripsUI = {
     const hero = TR.el('div', 'trip-detail-hero');
     hero.appendChild(this.posterImg(trip, '', { width: 960, upgradeWidth: 1280, eager: true }));
     const heroBadges = TR.el('div', 'trip-badges');
-    if (TR.parseBool(trip.featured)) this.appendBadge(heroBadges, 'Featured', 'badge-featured');
+    if (TR.isFeaturedTrip(trip)) this.appendBadge(heroBadges, 'Featured', 'badge-featured');
     if (TR.isSoldOut(trip)) this.appendBadge(heroBadges, 'Sold Out', 'badge-soldout');
     if (heroBadges.childElementCount) hero.appendChild(heroBadges);
     article.appendChild(hero);

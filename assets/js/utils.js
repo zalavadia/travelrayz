@@ -95,6 +95,20 @@ const TR = {
     return d >= today;
   },
 
+  /** True once the trip's last day is over. Undated (flexible) trips never end. */
+  hasTripEnded(trip) {
+    const dates = [TR.parseDate(trip?.travelDate), TR.parseDate(trip?.endDate)].filter(Boolean);
+    if (!dates.length) return false;
+    const last = new Date(Math.max(...dates));
+    last.setHours(23, 59, 59, 999);
+    return last < new Date();
+  },
+
+  /** Marked featured in the sheet and not yet over. */
+  isFeaturedTrip(trip) {
+    return TR.parseBool(trip?.featured) && !TR.hasTripEnded(trip);
+  },
+
   setText(el, text) {
     if (el) el.textContent = text == null ? '' : String(text);
   },
