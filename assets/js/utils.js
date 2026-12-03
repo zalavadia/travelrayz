@@ -51,6 +51,14 @@ const TR = {
       return { kind: 'fixed', label: this.formatINR(price), perPerson: true };
     }
     if (priceRaw) {
+      /* "7800 onwards" and similar: keep the wording, add ₹ and Indian digit grouping */
+      const qualified = priceRaw.match(
+        /^(from\s+|starting\s+(?:at\s+|from\s+)?)?(\d[\d,]*)(?:\s*\/-)?\s*(onwards?|per\s+person)$/i
+      );
+      if (qualified) {
+        const [, lead = '', amount, tail] = qualified;
+        return { kind: 'custom', label: `${lead}${this.formatINR(amount)} ${tail}`, perPerson: false };
+      }
       return { kind: 'custom', label: priceRaw, perPerson: false };
     }
     return { kind: 'inquiry', label: 'Contact us for more details', perPerson: false };
