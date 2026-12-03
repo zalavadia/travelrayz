@@ -1,15 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-    (function () {
-      try {
-        var t = localStorage.getItem('travelrayz-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
-  <script>document.documentElement.classList.add("is-loading");</script>
+<script>document.documentElement.classList.add("is-loading");</script>
   <script src="/assets/js/analytics.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,9 +27,10 @@
   <link rel="apple-touch-icon" href="/assets/images/logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/loader-critical.css">
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <meta name="theme-color" content="#0b132b">
+  <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,7 +72,7 @@
   }
   </script>
 </head>
-<body class="home" data-page="home" data-trips-limit="3" data-trips-filter="featured" data-gallery-limit="6">
+<body class="home sunrise" data-page="home" data-trips-limit="3" data-trips-filter="featured" data-gallery-limit="6">
   <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Loading TRAVELRAYZ">
     <div class="page-loader-inner">
       <span class="page-loader-ring" aria-hidden="true"></span>
@@ -93,42 +86,34 @@
   <div id="site-nav"></div>
 
   <main id="main" class="page-reveal">
-    <section class="hero" id="hero">
+    <section class="hero sr-hero" id="hero">
       <div class="hero-media">
         <img src="/assets/images/hero-spiritual.jpg" alt="TRAVELRAYZ mountain and temple journey across Maharashtra" width="1920" height="1112">
       </div>
       <div class="hero-overlay"></div>
-      <div class="hero-aurora" data-parallax="0.08" aria-hidden="true"></div>
-      <div class="hero-horizon" aria-hidden="true"></div>
-      <div class="hero-grid" data-parallax="0.03" aria-hidden="true"></div>
-      <div class="hero-particles" data-parallax="0.06" aria-hidden="true"></div>
-      <div class="hero-watermark" aria-hidden="true">TRAVELRAYZ</div>
       <div class="hero-content">
-        <h1 class="hero-headline">Treks, Yatras &amp; Journeys That Stay With You</h1>
         <p class="hero-tagline">Travel to Divine. Return with Peace.</p>
-        <p class="hero-subtitle">Weekend treks, sacred yatras, camping, family tours and corporate outings from Mumbai. Planned with care for groups of every size.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="/explore-trips">Explore Trips</a>
-          <a class="btn btn-outline" href="/lets-connect">Plan Your Trip</a>
-        </div>
+        <h1 class="hero-headline">Treks, Yatras &amp; Journeys That Stay With You</h1>
+        <p class="hero-subtitle">Weekend treks, sacred yatras, camping, family tours and corporate outings from Mumbai.</p>
       </div>
-      <a class="hero-scroll" href="#journey" aria-label="Scroll to journeys">
-        <span class="hero-scroll-line" aria-hidden="true"></span>
-        <span>Scroll</span>
-      </a>
-      <div class="hero-line" aria-hidden="true"></div>
     </section>
 
-    <section class="journey-strip" id="journey" aria-label="Travel categories and destinations">
-      <div class="journey-track" aria-hidden="true">
-        <div class="journey-marquee">
-          <span>Corporate Treks</span><span>Team Building</span><span>Digital Detox</span><span>Offsites</span><span>Team Outings</span><span>Weekend Trips</span><span>Adventure</span><span>Camping</span><span>Spiritual Yatras</span><span>Family Tours</span><span>Premium Tours</span>
-          <span>Kedarnath</span><span>Harishchandragad</span><span>Jyotirlinga Yatra</span><span>Kaas Plateau</span><span>Rajgad</span><span>Bhimashankar</span><span>Lonavala</span><span>Mahabaleshwar</span>
-          <span>Corporate Treks</span><span>Team Building</span><span>Digital Detox</span><span>Offsites</span><span>Team Outings</span><span>Weekend Trips</span><span>Adventure</span><span>Camping</span><span>Spiritual Yatras</span><span>Family Tours</span><span>Premium Tours</span>
-          <span>Kedarnath</span><span>Harishchandragad</span><span>Jyotirlinga Yatra</span><span>Kaas Plateau</span><span>Rajgad</span><span>Bhimashankar</span><span>Lonavala</span><span>Mahabaleshwar</span>
-        </div>
-      </div>
-    </section>
+    <div class="sr-finder-wrap">
+      <form class="sr-finder" action="/explore-trips" method="get" aria-label="Find a trip">
+        <label class="sr-finder-field">
+          <span>What kind of journey?</span>
+          <select name="filter">
+            <option value="all">All trips</option>
+            <option value="spiritual">Spiritual yatras</option>
+            <option value="weekend">Weekend trips</option>
+            <option value="family">Family tours</option>
+            <option value="trek">Treks</option>
+          </select>
+        </label>
+        <button class="btn sr-btn-sun" type="submit">Find trips</button>
+        <a class="sr-finder-link" href="/lets-connect">or plan a group trip →</a>
+      </form>
+    </div>
 
     <section class="home-stats is-loading" id="stats" aria-label="Our journey in numbers" aria-busy="true">
       <div class="container home-stats-inner">
@@ -149,7 +134,7 @@
           <li class="home-stat" data-reveal>
             <p class="home-stat-value">
               <span
-                class="stat-counter"
+                class="sr-odometer"
                 data-stat="happy"
                 data-count-to="162"
                 data-count-suffix="+"
@@ -160,7 +145,7 @@
           <li class="home-stat" data-reveal>
             <p class="home-stat-value">
               <span
-                class="stat-counter"
+                class="sr-odometer"
                 data-stat="trips"
                 data-count-to="13"
                 data-count-suffix="+"
@@ -173,70 +158,46 @@
       </div>
     </section>
 
-    <section class="section section-muted" id="categories">
+    <section class="section" id="categories">
       <div class="container">
         <div class="section-header">
           <p class="sub-heading">Explore</p>
-          <h2>Travel Categories</h2>
+          <h2>Choose your horizon</h2>
           <p>From weekend treks and sacred yatras to family tours and corporate outings. Pick the journey that fits you.</p>
         </div>
-        <div class="category-grid">
-          <a class="category-card" href="/lets-connect" data-cat="corporate-treks">
-            <span class="category-mark" aria-hidden="true"></span>
-            <h3>Corporate Treks</h3>
-            <p>Shared peaks that strengthen teams</p>
+        <div class="sr-arches">
+          <a class="sr-arch sr-arch--trek" href="/explore-trips?filter=trek">
+            <span class="sr-arch-art"><svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="70" r="24" fill="#f5a04a"/><path d="M0 190L70 80L115 145L150 110L200 175V220H0Z" fill="#2f7f97"/><path d="M0 220V185C60 160 130 205 200 180V220Z" fill="#14213d"/></svg><img src="https://live.staticflickr.com/65535/48329721871_30f8aa0ed5_b.jpg" alt="Green slopes of the Sahyadris, Maharashtra" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+            <h3>Treks</h3>
+            <p>Trails, forts and weekend peaks</p>
           </a>
-          <a class="category-card" href="/lets-connect" data-cat="team-building">
-            <span class="category-mark" aria-hidden="true"></span>
-            <h3>Team Building</h3>
-            <p>Trust, collaboration &amp; engagement</p>
-          </a>
-          <a class="category-card" href="/lets-connect" data-cat="digital-detox">
-            <span class="category-mark" aria-hidden="true"></span>
-            <h3>Digital Detox</h3>
-            <p>Unplug and recharge in nature</p>
-          </a>
-          <a class="category-card" href="/lets-connect" data-cat="offsites">
-            <span class="category-mark" aria-hidden="true"></span>
-            <h3>Offsites</h3>
-            <p>Purpose-driven corporate retreats</p>
-          </a>
-          <a class="category-card" href="/lets-connect" data-cat="team-outings">
-            <span class="category-mark" aria-hidden="true"></span>
-            <h3>Team Outings</h3>
-            <p>Relaxed group experiences</p>
-          </a>
-          <a class="category-card" href="/explore-trips?filter=weekend" data-cat="weekend">
-            <span class="category-mark" aria-hidden="true"></span>
-            <h3>Weekend Trips</h3>
-            <p>Short escapes near Mumbai</p>
-          </a>
-          <a class="category-card" href="/explore-trips?filter=trek" data-cat="adventure">
-            <span class="category-mark" aria-hidden="true"></span>
-            <h3>Adventure</h3>
-            <p>Trails, cliffs &amp; thrills</p>
-          </a>
-          <a class="category-card" href="/explore-trips" data-cat="camping">
-            <span class="category-mark" aria-hidden="true"></span>
-            <h3>Camping</h3>
-            <p>Stars, fire &amp; quiet nights</p>
-          </a>
-          <a class="category-card" href="/explore-trips?filter=jyotirlinga" data-cat="yatra">
-            <span class="category-mark" aria-hidden="true"></span>
+          <a class="sr-arch sr-arch--yatra" href="/explore-trips?filter=spiritual">
+            <span class="sr-arch-art"><svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="100" cy="100" r="46" fill="#ffd27a"/><path d="M62 190V140L74 138L80 110L90 108L100 62L110 108L120 110L126 138L138 140V190Z" fill="#14213d"/><path d="M100 62V44L122 50L100 56" fill="#f08228" stroke="#14213d" stroke-width="2"/><path d="M0 220V188C60 176 140 202 200 184V220Z" fill="#2f7f97"/></svg><img src="https://live.staticflickr.com/8695/17038811266_b95cdd7e18_b.jpg" alt="Shiva statue at Murudeshwar, Karnataka" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
             <h3>Spiritual Yatras</h3>
             <p>Sacred temple circuits</p>
           </a>
-          <a class="category-card" href="/explore-trips" data-cat="family">
-            <span class="category-mark" aria-hidden="true"></span>
+          <a class="sr-arch sr-arch--camp" href="/explore-trips?filter=weekend">
+            <span class="sr-arch-art"><svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#fff8f1"><circle cx="40" cy="50" r="2"/><circle cx="88" cy="32" r="2.5"/><circle cx="162" cy="58" r="2"/><circle cx="130" cy="92" r="1.5"/></g><path d="M156 38a22 22 0 1 0 14 38a26 26 0 0 1-14-38z" fill="#ffe08a"/><path d="M45 188L100 104L155 188Z" fill="#f5a04a"/><path d="M100 104L82 188H118Z" fill="#14213d"/><path d="M0 220V186H200V220Z" fill="#14213d"/></svg><img src="https://live.staticflickr.com/3125/2579250425_4de7c69834_b.jpg" alt="Tent in the Leh valley, Ladakh" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
+            <h3>Weekends &amp; Camping</h3>
+            <p>Stars, fire and quiet nights</p>
+          </a>
+          <a class="sr-arch sr-arch--family" href="/explore-trips?filter=family">
+            <span class="sr-arch-art"><svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="62" cy="68" r="24" fill="#ffd27a"/><path d="M0 170C50 120 120 190 200 130V220H0Z" fill="#7fb7a4"/><path d="M0 200C60 170 130 215 200 180V220H0Z" fill="#1d5568"/><g fill="#14213d"><circle cx="92" cy="146" r="8"/><path d="M84 156h16l4 36H80z"/><circle cx="118" cy="154" r="7"/><path d="M111 163h14l3 29h-20z"/><circle cx="138" cy="166" r="5"/><path d="M133 173h10l2 19h-14z"/></g></svg><img src="https://live.staticflickr.com/3073/2775706201_55b1b5f7c6_b.jpg" alt="Shikaras on Dal Lake, Kashmir" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>
             <h3>Family Tours</h3>
             <p>Gentle paced group journeys</p>
           </a>
-          <a class="category-card" href="/explore-trips" data-cat="premium">
-            <span class="category-mark" aria-hidden="true"></span>
-            <h3>Premium Tours</h3>
-            <p>Comfort-first curated travel</p>
-          </a>
         </div>
+        <div class="sr-chips">
+          <span>For teams and more:</span>
+          <a href="/lets-connect">Corporate Treks</a>
+          <a href="/lets-connect">Team Building</a>
+          <a href="/lets-connect">Digital Detox</a>
+          <a href="/lets-connect">Offsites</a>
+          <a href="/lets-connect">Team Outings</a>
+          <a href="/explore-trips?filter=trek">Adventure</a>
+          <a href="/explore-trips">Premium Tours</a>
+        </div>
+        <p class="sr-credits">Photos: <a href="https://www.flickr.com/photos/111470844@N05/48329721871" target="_blank" rel="noopener">Sahyadris by himanshu.clickpix</a>, <a href="https://www.flickr.com/photos/132084522@N05/17038811266" target="_blank" rel="noopener">Murudeshwar by Arch_Sam</a>, <a href="https://www.flickr.com/photos/21932201@N04/2579250425" target="_blank" rel="noopener">Leh by wildxplorer</a>, <a href="https://www.flickr.com/photos/20681804@N03/2775706201" target="_blank" rel="noopener">Dal Lake by shahbasharat</a>. <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>, cropped.</p>
       </div>
     </section>
 
@@ -254,28 +215,12 @@
       </div>
     </section>
 
-    <section class="section section-muted" id="why">
+    <section class="section" id="why">
       <div class="container">
-        <div class="difference-head">
-          <div class="difference-head__copy" data-reveal="left">
-            <p class="sub-heading">The Difference</p>
-            <h2>Why Choose TRAVELRAYZ</h2>
-            <p class="difference-head__lead">Small details that turn a trip into a journey you remember.</p>
-          </div>
-          <aside class="difference-compass" aria-hidden="true" data-reveal="scale">
-            <div class="difference-compass__dial">
-              <span class="difference-compass__ring"></span>
-              <span class="difference-compass__ring difference-compass__ring--mid"></span>
-              <span class="difference-compass__ring difference-compass__ring--inner"></span>
-              <span class="difference-compass__cardinal difference-compass__cardinal--n">N</span>
-              <span class="difference-compass__cardinal difference-compass__cardinal--e">E</span>
-              <span class="difference-compass__cardinal difference-compass__cardinal--s">S</span>
-              <span class="difference-compass__cardinal difference-compass__cardinal--w">W</span>
-              <span class="difference-compass__needle"></span>
-              <span class="difference-compass__hub">✦</span>
-            </div>
-            <p class="difference-compass__caption"><strong>6</strong> promises · <strong>1</strong> standard</p>
-          </aside>
+        <div class="section-header">
+          <p class="sub-heading">The Difference</p>
+          <h2>Why Choose TRAVELRAYZ</h2>
+          <p>Small details that turn a trip into a journey you remember.</p>
         </div>
 
         <ol class="difference-trail">
@@ -362,26 +307,12 @@
       </div>
     </section>
 
-    <section class="section section-muted" id="process">
+    <section class="section" id="process">
       <div class="container">
-        <div class="approach-head">
-          <div class="approach-head__copy" data-reveal="left">
-            <p class="sub-heading">Our Approach</p>
-            <h2>Understand · Curate · Execute · Transform</h2>
-            <p class="approach-head__lead">Every group is different. We design experiences that match your goals.</p>
-          </div>
-          <div class="approach-meter" aria-hidden="true" data-reveal="scale">
-            <div class="approach-meter__track">
-              <span class="approach-meter__node"><em>U</em></span>
-              <span class="approach-meter__line"></span>
-              <span class="approach-meter__node"><em>C</em></span>
-              <span class="approach-meter__line"></span>
-              <span class="approach-meter__node"><em>E</em></span>
-              <span class="approach-meter__line"></span>
-              <span class="approach-meter__node"><em>T</em></span>
-            </div>
-            <p class="approach-meter__caption">From brief to breakthrough</p>
-          </div>
+        <div class="section-header">
+          <p class="sub-heading">Our Approach</p>
+          <h2>Understand · Curate · Execute · Transform</h2>
+          <p>Every group is different. We design experiences that match your goals.</p>
         </div>
 
         <ol class="approach-flow">
@@ -434,7 +365,7 @@
       </div>
     </section>
 
-    <section class="section section-muted" id="gallery-preview">
+    <section class="section" id="gallery-preview">
       <div class="container">
         <div class="section-header">
           <p class="sub-heading">Moments</p>
@@ -477,7 +408,6 @@
     <button class="lightbox-next" type="button" aria-label="Next image">›</button>
   </div>
 
-  <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/config.js" defer></script>
   <script src="/assets/js/utils.js" defer></script>
   <script src="/assets/js/sheets.js" defer></script>
@@ -489,5 +419,7 @@
   <script src="/assets/js/animations.js" defer></script>
   <script src="/assets/js/chrome.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/home-stats.js" defer></script>
+  <script src="/assets/js/trip-finder.js" defer></script>
 </body>
 </html>

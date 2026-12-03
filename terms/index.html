@@ -1,14 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>
-    (function () {
-      try {
-        var t = localStorage.getItem('travelrayz-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-      } catch (e) {}
-    })();
-  </script>
   <script>document.documentElement.classList.add("is-loading");</script>
   <script src="/assets/js/analytics.js"></script>
   <meta charset="UTF-8">
@@ -35,9 +27,9 @@
   <link rel="apple-touch-icon" href="/assets/images/logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/loader-critical.css">
-  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body data-page="terms">
   <div class="page-loader" id="page-loader" role="status" aria-live="polite" aria-label="Loading TRAVELRAYZ">
@@ -157,7 +149,6 @@
 
   <div id="site-footer"></div>
 
-  <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/config.js" defer></script>
   <script src="/assets/js/utils.js" defer></script>
   <script src="/assets/js/animations.js" defer></script>

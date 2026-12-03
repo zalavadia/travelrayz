@@ -5,7 +5,6 @@ const AppChrome = {
   init() {
     if (typeof SiteChrome !== 'undefined') SiteChrome.mount();
     this.lockShell();
-    this.bindTheme();
     this.bindNav();
     this.bindScroll();
     this.bindFAQ();
@@ -56,23 +55,6 @@ const AppChrome = {
     document.documentElement.classList.add('has-shell');
   },
 
-  getStoredTheme() {
-    if (typeof ThemeUI !== 'undefined') return ThemeUI.getCurrentTheme();
-    try {
-      const saved = localStorage.getItem('travelrayz-theme');
-      if (saved === 'light' || saved === 'dark') return saved;
-    } catch (_) {}
-    return 'dark';
-  },
-
-  applyTheme(theme) {
-    if (typeof ThemeUI !== 'undefined') ThemeUI.applyTheme(theme);
-  },
-
-  bindTheme() {
-    if (typeof ThemeUI !== 'undefined') ThemeUI.syncToggles();
-  },
-
   bindNav() {
     const toggle = TR.qs('.nav-toggle');
     const links = TR.qs('.nav-links');
@@ -90,7 +72,6 @@ const AppChrome = {
       links.classList.toggle('open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       document.documentElement.classList.toggle('nav-open', open);
-      if (typeof ThemeUI !== 'undefined') ThemeUI.syncLogos();
     };
 
     toggle.setAttribute('aria-expanded', 'false');
@@ -106,7 +87,6 @@ const AppChrome = {
     const nav = TR.qs('.navbar');
     const onScroll = () => {
       nav?.classList.toggle('scrolled', TR.scrollY() > 40);
-      if (typeof ThemeUI !== 'undefined') ThemeUI.syncLogos();
     };
     TR.onScroll(TR.throttle(onScroll, 16));
     onScroll();

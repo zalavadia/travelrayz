@@ -15,6 +15,7 @@ const TestimonialsUI = {
 
     this.grid.classList.add('is-content-loading');
     this.grid.setAttribute('aria-busy', 'true');
+    this.renderSkeleton();
 
     const seeded = Array.isArray(TESTIMONIALS_DATA) ? [...TESTIMONIALS_DATA] : [];
     let remote = [];
@@ -51,6 +52,25 @@ const TestimonialsUI = {
     this.render();
     this.bindEvents();
     if (typeof Motion !== 'undefined') Motion.refreshReveal(this.grid);
+  },
+
+  /* Placeholder cards while the stories come from the Sheet; render() replaces them */
+  renderSkeleton() {
+    TR.clearChildren(this.grid);
+    const note = TR.el('p', 'voice-skel-note', 'Loading traveller stories…');
+    note.setAttribute('role', 'status');
+    this.grid.appendChild(note);
+
+    const list = TR.el('div', 'voice-skel-grid');
+    list.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < this.PAGE_SIZE; i += 1) {
+      const card = TR.el('div', 'voice-skel');
+      ['sk-line--short', 'sk-line--title', '', '', 'sk-line--short'].forEach((mod) => {
+        card.appendChild(TR.el('div', `sk-line ${mod} skeleton-shimmer`.replace('  ', ' ')));
+      });
+      list.appendChild(card);
+    }
+    this.grid.appendChild(list);
   },
 
   preview(text, maxLen = 150) {

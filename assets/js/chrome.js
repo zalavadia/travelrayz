@@ -16,11 +16,6 @@ const SiteChrome = {
     if (!document.querySelector('.float-btns')) {
       document.body.insertAdjacentHTML('beforeend', this.whatsappHTML());
     }
-
-    if (typeof ThemeUI !== 'undefined') {
-      ThemeUI.syncToggles();
-      ThemeUI.syncLogos();
-    }
   },
 
   isActive(page, names) {
@@ -29,14 +24,6 @@ const SiteChrome = {
 
   ariaCurrent(page, names) {
     return names.indexOf(page) !== -1 ? ' aria-current="page"' : '';
-  },
-
-  themeToggleHTML(extraClass = '') {
-    const cls = `theme-toggle${extraClass ? ` ${extraClass}` : ''}`;
-    return `<button class="${cls}" type="button" aria-label="Switch to light theme" title="Light theme" aria-pressed="false">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z"/></svg>
-        </button>`;
   },
 
   logoHTML(href = '/', label = 'TRAVELRAYZ home') {
@@ -64,12 +51,8 @@ const SiteChrome = {
         <a${gallery} href="/captured-journeys"${this.ariaCurrent(page, ['gallery'])}>Captured Journeys</a>
         <a${testimonials} href="/travel-stories"${this.ariaCurrent(page, ['testimonials'])}>Travel Stories</a>
         <a${contact} href="/lets-connect"${this.ariaCurrent(page, ['contact'])}>Let's Connect</a>
-        <div class="nav-mobile-actions">
-          ${this.themeToggleHTML('theme-toggle--mobile')}
-        </div>
       </nav>
       <div class="nav-actions">
-        ${this.themeToggleHTML('theme-toggle--desktop')}
         <a class="btn btn-primary" href="/explore-trips">Join the Journey</a>
         <button class="nav-toggle" type="button" aria-label="Open menu"><span></span><span></span><span></span></button>
       </div>
